@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // The panel's icon set, drawn rather than rasterised from SVG assets or taken
 // from a font: these render at 12–16px, where Qt's SVG renderer smears strokes
@@ -18,7 +19,7 @@ Canvas {
   id: root
 
   property string name: ""
-  property color color: Color.foreground
+  property color color: Commons.Color.foreground
   property real iconSize: Style.font.icon
   property real strokeScale: 1.4
 

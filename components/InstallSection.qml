@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Column {
@@ -70,7 +71,7 @@ Column {
           width: Style.space(7)
           height: width
           radius: width / 2
-          color: root.service.probe.mihoroInstalled ? root.successColor : Color.urgent
+          color: root.service.probe.mihoroInstalled ? root.successColor : Commons.Color.urgent
         }
 
         Text {

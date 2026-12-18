@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "../Model.js" as Model
 
 // A history curve for a single series, meant to sit behind a readout rather
@@ -21,7 +22,7 @@ Item {
   // Zero scales the curve to its own window. Set it to share one scale across
   // several curves drawn side by side, so their heights stay comparable.
   property real scalePeak: 0
-  property color curveColor: Color.accent
+  property color curveColor: Commons.Color.accent
   // Background, so it reads as texture behind text rather than as a chart
   // competing with it.
   property real curveAlpha: 0.45

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 import "../Subscriptions.js" as Subscriptions
@@ -141,7 +142,7 @@ Column {
         width: subscriptionList.width
         implicitHeight: Style.space(40)
         foreground: root.textColor
-        accent: Color.accent
+        accent: Commons.Color.accent
         current: row.isActive
         hasCursor: root.cursorTarget === "sub:" + String(row.modelData.id)
 
@@ -173,7 +174,7 @@ Column {
             width: Style.space(6)
             height: width
             radius: width / 2
-            color: row.isActive ? Color.accent : "transparent"
+            color: row.isActive ? Commons.Color.accent : "transparent"
             border.width: row.isActive ? 0 : 1
             border.color: Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.35)
           }
@@ -241,7 +242,7 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             tooltipText: "Remove subscription"
             foreground: root.textColor
-            hoverColor: Color.urgent
+            hoverColor: Commons.Color.urgent
             fontFamily: root.panelFontFamily
             enabled: !root.service.applying
             onClicked: root.confirmingId = String(row.modelData.id)
@@ -284,7 +285,7 @@ Column {
 
           Button {
             text: "Remove"
-            foreground: Color.urgent
+            foreground: Commons.Color.urgent
             bordered: true
             fontSize: Style.font.caption
             enabled: !root.service.applying
@@ -373,7 +374,7 @@ Column {
       id: nameField
       width: parent.width
       foreground: root.textColor
-      accent: Color.accent
+      accent: Commons.Color.accent
       font.family: root.panelFontFamily
       font.pixelSize: Style.font.body
       placeholderText: "Optional — defaults to the host"
@@ -396,7 +397,7 @@ Column {
       width: parent.width
       implicitHeight: Math.max(Style.space(74), contentHeight + topPadding + bottomPadding)
       color: root.textColor
-      selectionColor: Color.accent
+      selectionColor: Commons.Color.accent
       selectedTextColor: root.textColor
       placeholderTextColor: Qt.darker(root.textColor, 1.6)
       placeholderText: "https://example.com/subscription"
@@ -414,7 +415,7 @@ Column {
           urlField.activeFocus ? 0.09 : 0.04)
         border.width: urlField.activeFocus ? 2 : 1
         border.color: urlField.activeFocus
-          ? Color.accent
+          ? Commons.Color.accent
           : Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.24)
       }
       Keys.onPressed: function(event) {
@@ -429,7 +430,7 @@ Column {
       width: parent.width
       visible: root.editorError !== ""
       text: root.editorError
-      color: Color.urgent
+      color: Commons.Color.urgent
       font.family: root.panelFontFamily
       font.pixelSize: Style.font.caption
       wrapMode: Text.WordWrap
