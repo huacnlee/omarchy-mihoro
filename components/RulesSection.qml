@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Rules.js" as Rules
 
@@ -225,10 +226,10 @@ Column {
           PanelActionButton {
             tooltipText: "Remove rule"
             foreground: root.textColor
-            hoverColor: Color.urgent
+            hoverColor: Commons.Color.urgent
             fontFamily: root.panelFontFamily
             onClicked: root.confirmingId = String(ruleRow.modelData.id)
-            ActionIcon { anchors.centerIn: parent; name: "trash"; iconSize: Style.font.icon; color: Color.urgent }
+            ActionIcon { anchors.centerIn: parent; name: "trash"; iconSize: Style.font.icon; color: Commons.Color.urgent }
           }
         }
 
@@ -238,7 +239,7 @@ Column {
           anchors.verticalCenter: parent.verticalCenter
           visible: root.confirmingId === String(ruleRow.modelData.id)
           spacing: Style.space(3)
-          Button { text: "Remove"; foreground: Color.urgent; bordered: true; fontSize: Style.font.caption; onClicked: root.remove(ruleRow.modelData.id) }
+          Button { text: "Remove"; foreground: Commons.Color.urgent; bordered: true; fontSize: Style.font.caption; onClicked: root.remove(ruleRow.modelData.id) }
           Button { text: "Cancel"; foreground: root.textColor; bordered: true; fontSize: Style.font.caption; onClicked: root.confirmingId = "" }
         }
       }
@@ -287,7 +288,7 @@ Column {
       visible: typeField.value !== "GEOSITE"
       width: parent.width
       foreground: root.textColor
-      accent: Color.accent
+      accent: Commons.Color.accent
       font.family: root.panelFontFamily
       font.pixelSize: Style.font.body
       placeholderText: typeField.value === "DOMAIN-KEYWORD" ? "google" : "example.com"
@@ -317,7 +318,7 @@ Column {
       visible: root.editorError !== ""
       width: parent.width
       text: root.editorError
-      color: Color.urgent
+      color: Commons.Color.urgent
       font.family: root.panelFontFamily
       font.pixelSize: Style.font.caption
     }

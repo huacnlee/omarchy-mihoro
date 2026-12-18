@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -12,7 +13,7 @@ Column {
 
   required property color textColor
   required property string panelFontFamily
-  property color accentColor: Color.accent
+  property color accentColor: Commons.Color.accent
   property string mode: "rule"
   // Not `enabled`: that is an Item property, and shadowing it would also
   // stop the section receiving input events rather than just greying out.

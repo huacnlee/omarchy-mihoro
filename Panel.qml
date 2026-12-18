@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "components"
@@ -13,8 +14,8 @@ Panel {
   ipcTarget: "mihoro.omarchy"
   manageIpc: false
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
 
   SystemTheme {
     id: systemTheme
@@ -331,7 +332,7 @@ Panel {
           anchors.centerIn: parent
           iconSize: Style.space(12)
           color: button.glyphColor
-          badgeColor: Color.urgent
+          badgeColor: Commons.Color.urgent
           crossed: !mihoro.active
           warning: mihoro.connection.tone === "urgent"
           ringed: mihoro.active && mihoro.mode === "global"
@@ -437,7 +438,7 @@ Panel {
                 MihoroIcon {
                   iconSize: Style.font.display
                   color: hero.foreground
-                  badgeColor: Color.urgent
+                  badgeColor: Commons.Color.urgent
                   crossed: !mihoro.active
                   warning: mihoro.connection.tone === "urgent"
                   ringed: mihoro.active && mihoro.mode === "global"

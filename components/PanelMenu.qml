@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -59,7 +60,7 @@ Item {
     closePolicy: QQC.Popup.CloseOnEscape | QQC.Popup.CloseOnPressOutside
     background: Rectangle {
       radius: Style.cornerRadius
-      color: Color.background
+      color: Commons.Color.background
       border.width: 1
       border.color: Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.16)
     }

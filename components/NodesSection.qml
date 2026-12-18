@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -25,7 +26,7 @@ Column {
   required property string panelFontFamily
   required property color fastColor
   required property color slowColor
-  property color accentColor: Color.accent
+  property color accentColor: Commons.Color.accent
   property var groups: []
   // The switch in flight, as `{group, name}`; null when nothing is.
   property var pendingNode: null

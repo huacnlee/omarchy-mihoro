@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -66,7 +67,7 @@ Column {
     width: parent.width
     text: root.dnsNotice
     color: root.service.lastError !== "" || (root.service.dnsBypassed && !root.service.repairingDns)
-      ? Color.urgent : Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.58)
+      ? Commons.Color.urgent : Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.58)
     font.family: root.panelFontFamily
     font.pixelSize: Style.font.bodySmall
     wrapMode: Text.WordWrap
@@ -115,7 +116,7 @@ Column {
           anchors.verticalCenter: parent.verticalCenter
           text: modelData.result
           color: modelData.result === "Failed" || modelData.result === "Unavailable"
-            || modelData.result === "Not found" || modelData.result === "DNS bypassed" ? Color.urgent
+            || modelData.result === "Not found" || modelData.result === "DNS bypassed" ? Commons.Color.urgent
             : (modelData.result === "Testing..." || modelData.result === "Waiting..."
               ? Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.58)
               : root.textColor)

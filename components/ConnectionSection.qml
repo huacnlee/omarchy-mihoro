@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -76,14 +77,14 @@ Column {
       anchors.fill: parent
       history: root.service.downHistory
       scalePeak: trafficPanel.seriesPeak
-      curveColor: Color.accent
+      curveColor: Commons.Color.accent
     }
 
     Sparkline {
       anchors.fill: parent
       history: root.service.upHistory
       scalePeak: trafficPanel.seriesPeak
-      curveColor: Color.urgent
+      curveColor: Commons.Color.urgent
     }
 
     Row {
@@ -96,7 +97,7 @@ Column {
         width: (trafficRow.width - trafficRow.spacing) / 2
         glyph: "↓"
         label: "DOWNLOAD"
-        metricColor: Color.accent
+        metricColor: Commons.Color.accent
         value: Model.formatSpeed(root.service.downSpeed)
       }
 
@@ -104,7 +105,7 @@ Column {
         width: (trafficRow.width - trafficRow.spacing) / 2
         glyph: "↑"
         label: "UPLOAD"
-        metricColor: Color.urgent
+        metricColor: Commons.Color.urgent
         value: Model.formatSpeed(root.service.upSpeed)
       }
     }
@@ -178,7 +179,7 @@ Column {
         placeholderText: "Choose a node…"
         emptyText: "No nodes available"
         foreground: root.textColor
-        accent: Color.accent
+        accent: Commons.Color.accent
         fontFamily: root.panelFontFamily
         enabled: !root.applyingProxy
         onChanged: function(value) {
@@ -250,7 +251,7 @@ Column {
         var autostart = probe.unitFileState === "enabled" ? "enabled" : "not enabled"
         return probe.activeState + " · " + autostart
       }
-      valueColor: root.service.probe.activeState === "failed" ? Color.urgent : root.textColor
+      valueColor: root.service.probe.activeState === "failed" ? Commons.Color.urgent : root.textColor
     }
 
     StatRow {
@@ -285,7 +286,7 @@ Column {
         if (!root.service.serviceActive) return "—"
         return "unreachable"
       }
-      valueColor: root.service.apiState === "unauthorized" ? Color.urgent : root.textColor
+      valueColor: root.service.apiState === "unauthorized" ? Commons.Color.urgent : root.textColor
     }
 
     StatRow {
